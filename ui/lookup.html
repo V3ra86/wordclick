@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://ydlunacommon-cdn.nosdn.127.net; connect-src 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕点词桌面版</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="lookup.css">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <main>
+    <header class="toolbar">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">Aa</span> 字幕点词桌面版</p>
+      <a href="library.html" target="_blank" rel="noopener">生词本 ↗</a>
+    </header>
+    <form id="search">
+      <input id="query" type="search" aria-label="英文单词或短语" placeholder="输入英文单词或短语" spellcheck="false" maxlength="90">
+      <button type="submit">查词</button>
+    </form>
+    <p id="hint" role="status">选中文字后按 Alt+Shift+J。按 Alt+Shift+K 框选屏幕文字。</p>
+    <div class="desktop-actions">
+      <button id="clipboard-text" type="button">从剪贴板读词</button>
+      <button id="capture-screen" type="button">截图查词</button>
+      <button id="clipboard-image" type="button">识别剪贴板图片</button>
+    </div>
+    <details id="video-panel">
+      <summary>打开 YouTube 视频</summary>
+      <form id="video-form"><input id="video-url" type="url" placeholder="粘贴视频链接" aria-label="YouTube 视频网址" required><button>打开</button></form>
+    </details>
+    <section id="source-panel" aria-label="待查文字" hidden>
+      <label for="source-text">选取的文字</label>
+      <textarea id="source-text" rows="3" maxlength="1000" lang="en"></textarea>
+      <div class="desktop-actions">
+        <button id="phrase-mode" type="button" aria-pressed="false">选短语</button>
+        <button id="query-source" type="button" disabled>查选中的词</button>
+      </div>
+      <div id="source-tokens" lang="en"></div>
+    </section>
+    <article id="result" hidden>
+      <h1 id="word" lang="en" tabindex="-1"></h1>
+      <div class="pronunciation" hidden></div>
+      <button id="add-context" type="button" hidden>带上原句</button>
+      <p id="context-status" role="status" hidden></p>
+      <div id="web-context" hidden>
+        <p id="original" lang="en"></p>
+        <a id="original-link" target="_blank" rel="noopener noreferrer">网页原处 ↗</a>
+      </div>
+      <div id="lookup-card"></div>
+    </article>
+  </main>
+  <script src="desktop-compat.js"></script>
+  <script src="theme.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="review-target.js"></script>
+  <script src="lookup-card.js"></script>
+  <script src="lookup.js"></script>
+</body>
+</html>

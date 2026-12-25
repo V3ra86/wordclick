@@ -1,0 +1,8 @@
+.desktop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+#video-panel { margin-block: 10px; color: var(--accent); }
+#video-form { margin-top: 8px; }
+#source-panel { margin-block: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+#source-text { display: block; width: 100%; resize: vertical; margin-top: 6px; }
+#source-tokens { display: flex; flex-wrap: wrap; gap: 4px; max-height: 140px; overflow: auto; }
+#source-tokens button { padding: 3px 8px; }
+[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }

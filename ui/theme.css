@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  --paper: #f5efe4;
+  --surface: #fffaf2;
+  --wash: #f0e9dc;
+  --ink: #292e26;
+  --muted: #606257;
+  --line: #e2d9ca;
+  --border: #cfc5b4;
+  --accent: #395347;
+  --accent-hover: #2d4338;
+  --accent-soft: #e8ede2;
+  --accent-border: #bccab7;
+  --on-accent: #fffdf6;
+  --danger: #843a33;
+  --danger-soft: #f8eae3;
+  --shadow: 0 1px 2px #40382408, 0 12px 32px #4038240a;
+  --sans: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: calc(15px * var(--font-scale, 1))/1.6 var(--sans);
+}
+
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .17em; }
+::selection { background: #d7e3ce; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--accent); font-size: calc(12px * var(--font-scale, 1)); font-weight: 650; letter-spacing: .08em; }
+.brand-mark { display: inline-grid; place-items: center; width: 28px; height: 26px; border: 1px solid var(--accent-border);
+  border-radius: 7px; background: var(--accent-soft); font: 700 calc(14px * var(--font-scale, 1))/1 var(--serif); letter-spacing: 0; }
+button, .button, input, select, textarea { font: inherit; color: inherit; }
+button, .button { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: transparent; padding: 7px 12px; }
+.button { display: inline-block; text-decoration: none; }
+button:hover, .button:hover { background: var(--wash); }
+button:disabled { opacity: .5; cursor: default; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
+.primary:hover { background: var(--accent-hover); }
+input, select, textarea { box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--surface); }
+input::placeholder, textarea::placeholder { color: var(--muted); }

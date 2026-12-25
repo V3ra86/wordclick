@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://ydlunacommon-cdn.nosdn.127.net; connect-src 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕点词 · 最近查词</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="study-tools.css">
+</head>
+<body>
+  <main>
+    <header class="review-header">
+      <div><p class="brand"><span class="brand-mark" aria-hidden="true">Aa</span> 字幕点词</p><h1>最近查词</h1></div>
+      <a class="button" href="library.html">返回生词本</a>
+    </header>
+    <div class="row tools-bar">
+      <input id="search" type="search" placeholder="搜索英文、释义或原句" aria-label="搜索查词记录">
+      <label><input id="unsaved" type="checkbox"> 仅未入本</label>
+      <button id="clear" type="button" disabled>清空历史</button>
+    </div>
+    <p id="summary" class="support" role="status"></p>
+    <ul id="history" class="history-list"></ul>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>清空最近查词</h2>
+        <p>清空后，已入本的词卡和查询次数会保留。</p>
+        <div class="row"><button value="cancel" autofocus>取消</button><button value="clear">清空历史</button></div>
+      </form>
+    </dialog>
+  </main>
+  <script src="desktop-compat.js"></script>
+<script src="theme.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="review-target.js"></script>
+  <script src="card-examples.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

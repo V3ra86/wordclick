@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://ydlunacommon-cdn.nosdn.127.net; connect-src 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕点词 · 今日复习</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <main>
+    <header class="review-header">
+      <div><p class="brand"><span class="brand-mark" aria-hidden="true">Aa</span> 字幕点词</p><h1>今日复习</h1></div>
+      <div class="session-progress">
+        <p id="progress" role="status">正在读取词卡…</p>
+        <progress id="progress-bar" value="0" max="1" aria-label="本轮完成进度"></progress>
+      </div>
+    </header>
+    <section id="quiz" class="surface" aria-label="复习词卡" hidden>
+      <div class="row modes" aria-label="练习方式">
+        <button id="cloze" type="button" aria-pressed="true">填回原词</button>
+        <button id="meaning-mode" type="button" aria-pressed="false">看原句猜义</button>
+        <button id="word-mode" type="button" aria-pressed="false">看词猜义</button>
+        <button id="listening-mode" type="button" aria-pressed="false">先听后看</button>
+      </div>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="example-switch" class="row example-switch" hidden>
+        <button id="next-example" type="button">换个原句</button>
+        <span id="example-position" class="support" role="status"></span>
+      </div>
+      <p id="cue" class="cue" lang="en"></p>
+      <p id="target-hint" class="support" hidden></p>
+      <div id="listen-practice" class="listen-practice" hidden>
+        <button id="listen" type="button">听原声 ↗</button>
+        <p id="listen-note" class="support" role="status">听完回到这里，再显示字幕和释义。</p>
+      </div>
+      <div id="recall-field">
+        <label for="recall">你的答案 <span class="support">可选</span></label>
+        <input id="recall" maxlength="300" spellcheck="false" autocomplete="off">
+      </div>
+      <button id="show-answer" class="primary" type="button">显示答案</button>
+      <div id="answer" hidden>
+        <p id="your-recall" class="support" hidden></p>
+        <div class="answer">
+          <strong id="term" lang="en" tabindex="-1"></strong>
+          <p id="my-meaning" hidden></p>
+          <ol id="senses" class="senses" hidden></ol>
+          <details id="comparison-details" hidden>
+            <summary id="comparison-summary">查看对照释义</summary>
+            <ol id="comparison-definition" class="senses"></ol>
+          </details>
+          <p><a id="dictionary" target="_blank" rel="noopener noreferrer"></a> · <a id="dictionary-site" target="_blank" rel="noopener noreferrer"></a></p>
+          <p id="meaning"></p>
+          <p id="context" lang="en"></p>
+          <p id="sentence"></p>
+          <a id="source" target="_blank" rel="noopener">回视频听原声</a>
+          <a id="web-source" target="_blank" rel="noopener noreferrer" hidden>回网页原处 ↗</a>
+        </div>
+        <label id="listening-rating" class="listen-practice" hidden><input id="listening-hard" type="checkbox"> 看得懂，但没听出来</label>
+        <details id="example-details" class="example-details">
+          <summary>用这个词造句（可选）</summary>
+          <label for="example" class="sr-only">你的英文造句</label>
+          <textarea id="example" lang="en" spellcheck="false" rows="3" maxlength="500" placeholder="写一句跟你有关的话…"></textarea>
+          <button id="back-translate" type="button">AI 回译成中文</button>
+          <p id="translation" role="status" hidden></p>
+        </details>
+        <div class="row rating">
+          <button id="forgot" type="button">没想起 · 明天再练</button>
+          <button id="remembered" class="primary" type="button">想起来了</button>
+        </div>
+      </div>
+    </section>
+    <section id="done" class="surface" hidden>
+      <h2 id="done-title"></h2>
+      <p id="done-text"></p>
+      <button id="next" class="primary" type="button" hidden>再练一组</button>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+  <script src="desktop-compat.js"></script>
+<script src="theme.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="review-target.js"></script>
+  <script src="card-examples.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>

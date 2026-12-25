@@ -1,0 +1,9 @@
+#movie_player.ytw-enabled :is(.ytp-caption-segment, .caption-visual-line) {
+  pointer-events: auto !important;
+  cursor: help !important;
+}
+
+#movie_player.ytw-blind :is(#ytp-caption-window-container, .ytp-caption-window-container, .caption-window, .ytp-caption-window, .ytp-caption-segment, .captions-text) {
+  visibility: hidden !important;
+}
+#movie_player.ytw-listening:not(.ad-showing, .ad-interrupting) video { opacity: 0 !important; }

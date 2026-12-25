@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://ydlunacommon-cdn.nosdn.127.net; connect-src 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕点词 · 同词义项辨析</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="study-tools.css">
+</head>
+<body>
+  <main>
+    <header class="review-header">
+      <div><p class="brand"><span class="brand-mark" aria-hidden="true">Aa</span> 字幕点词</p><h1>同词义项辨析</h1></div>
+      <a class="button" href="library.html">返回生词本</a>
+    </header>
+    <p id="progress" role="status">正在读取词卡…</p>
+    <form id="quiz" class="surface" hidden>
+      <h2 id="term" lang="en" tabindex="-1"></h2>
+      <p class="support">根据原句，为每句话选择目标词在句中的意思。</p>
+      <div id="questions"></div>
+      <div class="row">
+        <button id="check" class="primary" type="submit">核对答案</button>
+        <button id="next" type="button" hidden>下一组</button>
+      </div>
+      <p id="result" class="support" role="status"></p>
+    </form>
+    <p id="empty" class="support" hidden></p>
+  </main>
+  <script src="desktop-compat.js"></script>
+<script src="theme.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="review-target.js"></script>
+  <script src="card-examples.js"></script>
+  <script src="contrast.js"></script>
+</body>
+</html>
